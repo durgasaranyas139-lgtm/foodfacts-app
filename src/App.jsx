@@ -13,7 +13,14 @@ function App() {
       const url = `/api/cgi/search.pl?search_terms=${encodeURIComponent(query)}&json=1&page_size=10`
 
       const response = await fetch(url)
-      const data = await response.json()
+
+if (!response.ok) {
+  throw new Error("Server error")
+}
+
+const text = await response.text()
+
+const data = JSON.parse(text)
 
       const filtered = data.products.filter(
         (p) => p.product_name && p.product_name.trim() !== ""
