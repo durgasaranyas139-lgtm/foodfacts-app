@@ -1,5 +1,18 @@
+import { useParams } from 'react-router-dom'
+
 function DetailPage() {
-  return <h1>Detail Page</h1>
+
+  const { barcode } = useParams()
+
+  return (
+    <div>
+
+      <h2>Product Detail Page</h2>
+
+      <p>Barcode: {barcode}</p>
+
+    </div>
+  )
 }
 
 export default DetailPage
