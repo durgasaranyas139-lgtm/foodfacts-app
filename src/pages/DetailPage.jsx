@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 
-function DetailPage() {
+function DetailPage({ savedItems, setSavedItems }) {
 
   const { barcode } = useParams()
 
@@ -37,6 +37,18 @@ function DetailPage() {
     fetchProduct()
 
   }, [barcode])
+  const handleSave = () => {
+
+  const alreadySaved = savedItems.find(
+    (item) => item.code === product.code
+  )
+
+  if (!alreadySaved) {
+
+    setSavedItems([...savedItems, product])
+
+  }
+}
 
   if (loading) {
     return <p>Loading product...</p>
@@ -80,6 +92,9 @@ function DetailPage() {
         <strong>Fat:</strong>{" "}
         {product.nutriments?.fat_100g || 0}g
       </p>
+      <button onClick={handleSave}>
+  Save Item
+</button>
 
     </div>
   )
