@@ -1,27 +1,35 @@
+import { useNavigate } from "react-router-dom"
+
 function FoodCard({ product }) {
-  const { product_name, brands, nutriments, image_small_url } = product
+  const navigate = useNavigate()
+
+  const handleClick = () => {
+    navigate(`/product/${product.id}`, {
+      state: { product }
+    })
+  }
 
   return (
-    <div className="food-card">
-      
-      {/* Image */}
-      <img
-        src={image_small_url || "https://via.placeholder.com/100"}
-        alt={product_name}
-      />
+    <div
+      onClick={handleClick}
+      style={{
+        border: "1px solid gray",
+        padding: "10px",
+        margin: "10px",
+        cursor: "pointer"
+      }}
+    >
+      <h3>{product.product_name}</h3>
 
-      {/* Name */}
-      <h2>{product_name ? product_name : "Unknown Product"}</h2>
+      {product.image_small_url && (
+        <img
+          src={product.image_small_url}
+          alt={product.product_name}
+          width="100"
+        />
+      )}
 
-      {/* Brand */}
-      <p>Brand: {brands || "No Brand"}</p>
-
-      {/* Nutrition */}
-      <p>Calories: {nutriments?.['energy-kcal_100g'] || 0} kcal</p>
-      <p>Protein: {nutriments?.proteins_100g || 0} g</p>
-      <p>Carbs: {nutriments?.carbohydrates_100g || 0} g</p>
-      <p>Fat: {nutriments?.fat_100g || 0} g</p>
-
+      <p>{product.brands}</p>
     </div>
   )
 }
