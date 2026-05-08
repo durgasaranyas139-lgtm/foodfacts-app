@@ -1,4 +1,3 @@
-import { useReducer } from "react"
 import { Routes, Route } from "react-router-dom"
 
 import NavBar from "./components/NavBar"
@@ -7,14 +6,10 @@ import HomePage from "./pages/HomePage"
 import DetailPage from "./pages/DetailPage"
 import SavedPage from "./pages/SavedPage"
 
-import { savedReducer } from "./savedReducer"
-
 function App() {
-  const [saved, dispatch] = useReducer(savedReducer, [])
-
   return (
     <div>
-      <NavBar savedCount={saved.length} />
+      <NavBar />
 
       <main>
         <Routes>
@@ -25,22 +20,12 @@ function App() {
 
           <Route
             path="/product/:barcode"
-            element={
-              <DetailPage
-                saved={saved}
-                dispatch={dispatch}
-              />
-            }
+            element={<DetailPage />}
           />
 
           <Route
             path="/saved"
-            element={
-              <SavedPage
-                saved={saved}
-                dispatch={dispatch}
-              />
-            }
+            element={<SavedPage />}
           />
         </Routes>
       </main>

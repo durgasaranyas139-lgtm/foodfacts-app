@@ -1,23 +1,53 @@
-import { NavLink } from "react-router-dom"
+import AppBar from '@mui/material/AppBar'
+import Toolbar from '@mui/material/Toolbar'
+import Typography from '@mui/material/Typography'
+import Button from '@mui/material/Button'
+import Badge from '@mui/material/Badge'
 
-function NavBar({ savedCount }) {
+import BookmarkIcon from '@mui/icons-material/Bookmark'
+
+import { NavLink } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+
+function NavBar() {
+  const savedCount = useSelector(
+    (state) => state.saved.items.length
+  )
+
   return (
-    <nav
-      style={{
-        display: "flex",
-        gap: "20px",
-        padding: "10px",
-        borderBottom: "1px solid gray"
-      }}
-    >
-      <NavLink to="/">
-        Search
-      </NavLink>
+    <AppBar position="sticky" color="primary" elevation={0}>
+      <Toolbar sx={{ justifyContent: 'space-between' }}>
+        
+        <Typography variant="h6" fontWeight={800}>
+          🥗 FoodFacts
+        </Typography>
 
-      <NavLink to="/saved">
-        Saved Items ({savedCount})
-      </NavLink>
-    </nav>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          
+          <Button
+            color="inherit"
+            component={NavLink}
+            to="/"
+          >
+            Search
+          </Button>
+
+          <Button
+            color="inherit"
+            component={NavLink}
+            to="/saved"
+            startIcon={
+              <Badge badgeContent={savedCount} color="secondary">
+                <BookmarkIcon />
+              </Badge>
+            }
+          >
+            Saved
+          </Button>
+
+        </div>
+      </Toolbar>
+    </AppBar>
   )
 }
 

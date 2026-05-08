@@ -1,38 +1,67 @@
-function SavedPage({ saved, dispatch }) {
-  return (
-    <div>
-      <h2>Saved Items</h2>
+import Container from '@mui/material/Container'
+import Typography from '@mui/material/Typography'
+import Grid from '@mui/material/Grid'
+import Box from '@mui/material/Box'
 
-      {saved.length === 0 && (
-        <p>No saved items yet</p>
+import { useSelector } from 'react-redux'
+
+import FoodCard from '../components/FoodCard'
+
+function SavedPage() {
+
+  const savedItems = useSelector(
+    (state) => state.saved.items
+  )
+
+  return (
+    <Container
+      maxWidth="lg"
+      sx={{ py: 4 }}
+    >
+
+      <Typography
+        variant="h4"
+        gutterBottom
+        fontWeight={800}
+      >
+        Saved Items
+      </Typography>
+
+      {savedItems.length === 0 ? (
+
+        <Box sx={{ mt: 4 }}>
+          <Typography color="text.secondary">
+            No saved items yet.
+          </Typography>
+        </Box>
+
+      ) : (
+
+        <Grid
+          container
+          spacing={3}
+          sx={{ mt: 1 }}
+        >
+
+          {savedItems.map((product) => (
+
+            <Grid
+              item
+              xs={12}
+              sm={6}
+              md={4}
+              key={product.id}
+            >
+              <FoodCard product={product} />
+            </Grid>
+
+          ))}
+
+        </Grid>
+
       )}
 
-      {saved.map((product) => (
-        <div
-          key={product.id}
-          style={{
-            border: "1px solid gray",
-            padding: "10px",
-            margin: "10px"
-          }}
-        >
-          <h3>{product.product_name}</h3>
-
-          <p>{product.brands}</p>
-
-          <button
-            onClick={() =>
-              dispatch({
-                type: "REMOVE",
-                payload: product.id
-              })
-            }
-          >
-            Remove
-          </button>
-        </div>
-      ))}
-    </div>
+    </Container>
   )
 }
 
